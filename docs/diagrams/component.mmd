@@ -1,0 +1,19 @@
+%% Components of the static site
+flowchart TB
+  subgraph Browser
+    HTML["index.html — semantic sections with data-i keys"]
+    CSS["inline CSS — glass panels, spheres, responsive grid"]
+    JS["inline JS"]
+    JS --> DICT["T: dictionary of all texts (en, ru, kz)"]
+    JS --> REN["setLang(): fills text, renders lists"]
+    JS --> FX["effects: reveal on scroll, sphere parallax"]
+    REN --> HTML
+    REN --> LS[("localStorage: tf-lang")]
+  end
+  IMG["img/timur.webp"] --> HTML
+  FONT["Google Fonts: Inter"] --> CSS
+  subgraph InfinityFree
+    HT[".htaccess — redirect HTTP to HTTPS"]
+    DOCS["htdocs/"]
+  end
+  DOCS --> HTML

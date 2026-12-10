@@ -1,0 +1,9 @@
+%% Use cases of a visitor (recruiter, teacher, student)
+flowchart LR
+  V(("Visitor"))
+  V --> U1["Switch language EN / RU / KZ"]
+  V --> U2["Read about education and experience"]
+  V --> U3["Open a project on GitHub"]
+  V --> U4["Contact Timur (email, LinkedIn, Telegram)"]
+  V --> U5["Navigate to a section from the menu"]
+  U1 -.-> R["Language choice remembered in localStorage"]

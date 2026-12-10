@@ -1,0 +1,15 @@
+%% Sequence: switching the language
+sequenceDiagram
+  actor V as Visitor
+  participant B as Language button
+  participant S as setLang(l)
+  participant T as T dictionary (en/ru/kz)
+  participant D as DOM
+  participant L as localStorage
+  V->>B: click "KZ"
+  B->>S: setLang("kz")
+  S->>T: read T.kz
+  S->>D: fill [data-i] text, [data-ih] markup, alt, title, meta description
+  S->>D: render lists (jobs, projects, courses, plans, hobbies)
+  S->>D: set <html lang="kk">, aria-pressed on buttons
+  S->>L: save "tf-lang" = "kz" (try/catch)

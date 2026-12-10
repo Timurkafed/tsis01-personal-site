@@ -45,12 +45,12 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(12
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .pill{font:500 12px Inter;letter-spacing:2px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;text-transform:uppercase}
 nav{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;align-items:center;font:400 12px Inter;letter-spacing:2px;text-transform:uppercase}
-nav a{color:var(--mute);text-decoration:none;padding:12px 0;position:relative}nav a:hover{color:#fff}
+nav a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;position:relative}nav a:hover{color:#fff}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--mint);transition:right .3s}nav a:hover::after{right:0}
 .langs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px}
-.langs button{font:500 12px Inter;letter-spacing:2px;color:var(--mute);background:none;border:0;border-radius:999px;min-width:44px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.langs button{font:500 12px Inter;letter-spacing:2px;color:var(--mute);background:none;border:0;border-radius:999px;min-width:44px;min-height:44px;cursor:pointer;transition:background .2s,color .2s}
 .langs button[aria-pressed=true]{color:#06140c;background:var(--mint)}
-.logo{font:700 20px Inter;letter-spacing:-.5px;text-decoration:none}.logo span{color:var(--mint)}
+.logo{font:700 20px Inter;letter-spacing:-.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}.logo span{color:var(--mint)}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .kicker{margin:0 0 18px;font:400 13px Inter;letter-spacing:3px;color:var(--mute);text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.4s ease-in-out infinite}
@@ -58,7 +58,7 @@ nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1p
 h1{margin:0;font-size:clamp(40px,6.8vw,100px);line-height:.94;letter-spacing:-.035em;text-transform:uppercase;font-weight:200;overflow-wrap:normal;hyphens:none}
 h1 b{font-weight:700;background:linear-gradient(180deg,#fff 30%,#b9c9c0);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1 em{font-style:normal;font-weight:700;color:var(--mint)}
-.tag{display:flex;align-items:center;gap:14px;margin-top:30px;font:400 12px/1.5 Inter;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+.tag{display:flex;align-items:center;gap:14px;margin-top:30px;min-height:44px;font:400 12px/1.5 Inter;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
 .tag svg{animation:nudge 2s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(6px)}}
 .pwrap{position:relative;justify-self:center;width:min(100%,380px)}
 .photo{position:relative;border-radius:200px 200px 28px 28px;overflow:hidden;border:1px solid rgba(255,255,255,.3);aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03)}

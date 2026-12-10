@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timur Fedorov — Information Systems student, KBTU</title>
+<meta name="claude:search" content="A personal portfolio website for a software engineering student, with about, experience, projects, skills and contact sections. Dark glassmorphism look: frosted glass panels with bevelled edges over drifting emerald, gold and dark metal spheres. Switches between English, Russian and Kazakh.">
+<meta name="description" content="Personal website of Timur Fedorov, Information Systems student at KBTU (Almaty): projects, experience, education and plans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful student portfolio — not a CV
+   IDEA: a studio still life — frosted glass plates over lit spheres that react to you
+   PICTURE: big portrait with an orbiting gold sphere; emerald / gold / dark-metal spheres in parallax
+   COLOUR and TYPE: near-black green ground, mint + gold accents; Inter thin + bold caps
+   LAYOUT: full-screen hero, stats bento, mixed-size glass tiles, timeline, featured project */
+:root{--bg:#060908;--ink:#f4f7f5;--mute:rgba(244,247,245,.72);--line:rgba(255,255,255,.14);--mint:#8ff0b5;--gold:#e8c272;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:radial-gradient(120% 90% at 20% 100%,#16201a 0%,#0a0e0c 55%,#050706 100%) fixed,var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}a:hover{color:#cfeedd}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;z-index:9}.skip:focus{left:16px;top:16px;background:#000;color:#fff;padding:10px 14px;border-radius:8px}
+/* spheres */
+.stage{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;will-change:transform}
+.em{background:radial-gradient(circle at 34% 28%,#b8f5cf 0%,#3fbf74 18%,#17713f 45%,#0a3a20 72%,#041a0e 100%);box-shadow:inset -30px -40px 80px rgba(0,0,0,.55),0 60px 120px rgba(0,0,0,.6)}
+.go{background:radial-gradient(circle at 34% 28%,#fff1c4 0%,#e0b45a 20%,#9a6f22 50%,#4a330c 80%,#1e1404 100%);box-shadow:inset -24px -30px 70px rgba(0,0,0,.5),0 50px 100px rgba(0,0,0,.6)}
+.mt{background:repeating-linear-gradient(28deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.05) 1px 3px),radial-gradient(circle at 32% 26%,#a8a49c 0%,#57534c 22%,#2a2825 55%,#0e0d0c 100%);box-shadow:inset -20px -26px 60px rgba(0,0,0,.6),0 40px 90px rgba(0,0,0,.7)}
+.s1{left:4vw;top:10vh;width:min(30vw,380px);aspect-ratio:1}
+.s2{right:5vw;top:4vh;width:min(18vw,240px);aspect-ratio:1}
+.s3{right:14vw;top:62vh;width:min(24vw,310px);aspect-ratio:1}
+.s4{left:8vw;top:78vh;width:min(10vw,130px);aspect-ratio:1}
+.s5{left:46vw;top:40vh;width:min(6vw,70px);aspect-ratio:1}
+/* glass */
+main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,40px) clamp(12px,3vw,32px);display:grid;gap:clamp(16px,2.2vw,24px)}
+.glass{--mx:50%;--my:0%;position:relative;border-radius:clamp(22px,3vw,34px);overflow:hidden;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,255,255,.07),transparent 60%),linear-gradient(160deg,rgba(40,44,42,.38) 0%,rgba(14,16,15,.55) 55%,rgba(24,27,25,.45) 100%);-webkit-backdrop-filter:blur(30px) saturate(120%) brightness(.9);backdrop-filter:blur(30px) saturate(120%) brightness(.9);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.22),inset 0 -1.5px 1px rgba(255,255,255,.14),inset 1.5px 0 1px rgba(255,255,255,.1),inset -1.5px 0 1px rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.035),0 40px 90px rgba(0,0,0,.55),0 14px 30px rgba(0,0,0,.4);padding:clamp(22px,3.6vw,48px)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(140deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.18) 18%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.1) 70%,rgba(255,255,255,.55) 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.glass>*{position:relative;z-index:1}
+.gold-edge::before{background:linear-gradient(140deg,rgba(255,226,160,.9) 0%,rgba(232,194,114,.25) 22%,rgba(255,255,255,.05) 50%,rgba(232,194,114,.5) 100%)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* hero */
+.hero-card{min-height:min(100svh - 24px,900px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.pill{font:500 12px Inter;letter-spacing:2px;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;text-transform:uppercase}
+nav{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;align-items:center;font:400 12px Inter;letter-spacing:2px;text-transform:uppercase}
+nav a{color:var(--mute);text-decoration:none;padding:12px 0;position:relative}nav a:hover{color:#fff}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--mint);transition:right .3s}nav a:hover::after{right:0}
+.langs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.langs button{font:500 12px Inter;letter-spacing:2px;color:var(--mute);background:none;border:0;border-radius:999px;min-width:44px;min-height:38px;cursor:pointer;transition:background .2s,color .2s}
+.langs button[aria-pressed=true]{color:#06140c;background:var(--mint)}
+.logo{font:700 20px Inter;letter-spacing:-.5px;text-decoration:none}.logo span{color:var(--mint)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{margin:0 0 18px;font:400 13px Inter;letter-spacing:3px;color:var(--mute);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{margin:0;font-size:clamp(40px,6.8vw,100px);line-height:.94;letter-spacing:-.035em;text-transform:uppercase;font-weight:200;overflow-wrap:normal;hyphens:none}
+h1 b{font-weight:700;background:linear-gradient(180deg,#fff 30%,#b9c9c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;font-weight:700;color:var(--mint)}
+.tag{display:flex;align-items:center;gap:14px;margin-top:30px;font:400 12px/1.5 Inter;letter-spacing:1.5px;color:var(--mute);text-transform:uppercase}
+.tag svg{animation:nudge 2s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(6px)}}
+.pwrap{position:relative;justify-self:center;width:min(100%,380px)}
+.photo{position:relative;border-radius:200px 200px 28px 28px;overflow:hidden;border:1px solid rgba(255,255,255,.3);aspect-ratio:4/5;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.03)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform 1.2s ease}
+.pwrap:hover .photo img{transform:scale(1.04)}
+.orbit{position:absolute;inset:-7%;border:1px dashed rgba(255,255,255,.18);border-radius:50%;animation:spin 22s linear infinite;pointer-events:none}
+.orbit i{position:absolute;top:50%;left:-22px;width:44px;height:44px;margin-top:-22px;border-radius:50%}
+.orbit i+i{left:auto;right:-14px;top:12%;width:26px;height:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;left:-18px;bottom:28px;padding:10px 16px;border-radius:16px;font-size:13px;font-weight:500;background:rgba(10,14,12,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);display:flex;gap:8px;align-items:center}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.marquee{margin:0 calc(-1*clamp(22px,3.6vw,48px));border-top:1px solid var(--line);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite;font:300 clamp(18px,2.2vw,26px) Inter;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.55)}
+.mq span{display:flex;align-items:center;gap:40px}.mq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,24px)}
+.stat{padding:26px 26px 24px}
+.stat b{display:block;font-size:clamp(44px,5vw,68px);font-weight:200;line-height:1;letter-spacing:-.03em;color:var(--gold);margin-bottom:10px}
+.stat:nth-child(even) b{color:var(--mint)}
+.stat span{color:var(--mute);font-size:14px;line-height:1.45;display:block}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:1/-1}
+h2{margin:0 0 clamp(20px,3vw,32px);font-size:clamp(32px,4.6vw,56px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;font-weight:200}
+h2 b{font-weight:700}
+h3{margin:0;font-size:20px;line-height:1.25;font-weight:600}
+p{margin:0}.mute{color:var(--mute)}
+.lead{font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:300}
+.lead+p{margin-top:16px}
+.facts{display:grid;gap:14px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:500}
+.sub{margin:32px 0 16px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);font-weight:500}
+.org{color:var(--mint);font-size:14px;font-weight:500;margin:4px 0 8px}
+.uni{display:flex;gap:18px;align-items:center}
+.uni .mini{flex:none;width:58px;height:58px;border-radius:50%}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{--mx:50%;--my:0%;position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:radial-gradient(320px circle at var(--mx) var(--my),rgba(143,240,181,.10),transparent 65%),rgba(255,255,255,.03);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 11px;color:var(--mute)}
+.more{margin-top:auto;font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.more svg{transition:transform .25s}.more:hover svg{transform:translate(3px,-3px)}.more:hover{color:var(--mint)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj .card:first-child{grid-row:span 2;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(232,194,114,.14),transparent 65%),linear-gradient(160deg,rgba(232,194,114,.08),rgba(255,255,255,.02));border-color:rgba(232,194,114,.35);padding:clamp(24px,3vw,36px)}
+.proj .card:first-child h3{font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-.02em}
+.proj .card:first-child .feat{display:flex;gap:12px;align-items:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.proj .num{font-size:clamp(56px,7vw,96px);font-weight:200;line-height:1;color:var(--gold);letter-spacing:-.04em}
+/* timeline */
+.tl{position:relative;display:grid;gap:4px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--mint),rgba(143,240,181,.1))}
+.job{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job::before{content:"";position:absolute;left:-27px;top:25px;width:11px;height:11px;border-radius:50%;background:#0b100d;border:2px solid var(--mint)}
+.job:first-child::before{background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.when{font-size:14px;color:var(--mute);white-space:nowrap}
+/* life */
+.list{list-style:none;margin:0;padding:0}.list li{border-top:1px solid var(--line);padding:16px 0}.list b{display:block;font-weight:600;margin-bottom:4px}
+.hobs{display:grid;gap:14px}
+.hob{display:grid!important;grid-template-columns:72px minmax(0,1fr);gap:4px 18px;align-items:center;padding:18px 20px}.hob .ball{grid-row:span 2}
+.ball{width:72px;height:72px;border-radius:50%;position:relative;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hob:hover .ball{transform:translateY(-8px) rotate(-12deg)}
+.b0{background:radial-gradient(circle at 34% 28%,#fff 0%,#f3eedf 30%,#c9bd98 70%,#6d6247 100%);box-shadow:inset -10px -14px 26px rgba(0,0,0,.35),0 18px 30px rgba(0,0,0,.5)}
+.b0::before,.b0::after{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(60,70,120,.35);border-color:rgba(40,80,160,.5) transparent transparent transparent;transform:rotate(25deg)}
+.b0::after{border-color:transparent transparent rgba(232,194,114,.8) transparent;transform:rotate(-30deg)}
+.b1{background:radial-gradient(circle at 34% 28%,#6a6a6a 0%,#1d1d1d 35%,#050505 100%);box-shadow:inset -10px -14px 26px rgba(0,0,0,.6),0 18px 30px rgba(0,0,0,.6)}
+.b1::before{content:"8";position:absolute;left:50%;top:44%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#f6f3ea;color:#111;font:700 17px/30px Inter;text-align:center}
+.b2{background:radial-gradient(circle at 34% 28%,#d9fbe6 0%,#5ad18c 22%,#1c7a45 55%,#06301a 100%);box-shadow:inset -10px -14px 26px rgba(0,0,0,.45),0 18px 30px rgba(0,0,0,.5)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:n}
+.plan{counter-increment:n}
+.plan::before{content:counter(n);font-size:64px;font-weight:200;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(232,194,114,.8)}
+.plan:first-child{border-color:rgba(143,240,181,.4)}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills .chip{font-size:15px;padding:8px 16px;color:var(--ink);transition:background .2s,border-color .2s}
+.skills .chip:hover{background:rgba(143,240,181,.12);border-color:var(--mint)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.contact a{display:block;border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 20px;text-decoration:none;background:rgba(255,255,255,.03);transition:border-color .2s,transform .3s}
+.contact a:hover{border-color:var(--mint);transform:translateY(-3px)}
+.contact small{display:block;color:var(--mute);font-size:13px}.contact span{font-weight:500;overflow-wrap:anywhere}
+.cta{font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;font-weight:200;text-transform:uppercase;margin:0 0 28px}
+.cta b{font-weight:700;color:var(--mint)}
+.privacy{margin-top:28px;font-size:14px;color:var(--mute);max-width:75ch}
+footer{position:relative;z-index:1;text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 40px}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.span3{grid-column:1/-1}.proj{grid-template-columns:minmax(0,1fr)}.proj .card:first-child{grid-row:auto}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.pwrap{width:min(78%,320px);margin:12px auto 20px}.job{grid-template-columns:minmax(0,1fr)}.hero-card{min-height:0}}
+@media(max-width:600px){.top{justify-content:center}.top .pill{display:none}.bento{grid-template-columns:minmax(0,1fr)}.span2{grid-column:1/-1}.hobs{grid-template-columns:minmax(0,1fr)}.badge{left:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* v5: real glass — objects sit behind each plate and blur through it */
+:root{--mint:#a8d5b9;--gold:#cdb07a}
+body{background:radial-gradient(90% 70% at 18% 0%,#4a4d4b 0%,#232524 32%,#0d0e0e 62%,#060707 100%) fixed,#060707}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 85% 100%,rgba(255,255,255,.05),transparent 70%)}
+.stage,.orbit,.kicker::before{display:none}
+main{max-width:1000px;gap:clamp(28px,4vw,48px);padding-top:clamp(20px,4vw,48px);padding-bottom:48px}
+.scene{position:relative}
+.scene>.glass,.scene>.bento{position:relative;z-index:1}
+.obj{position:absolute;z-index:0;pointer-events:none;border-radius:50%;aspect-ratio:1;will-change:transform}
+.ob-dark{background:repeating-linear-gradient(30deg,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.04) 1px 3px),radial-gradient(circle at 30% 24%,#9a948e 0%,#56514d 22%,#2a2725 55%,#0c0b0a 100%);box-shadow:inset -18px -24px 50px rgba(0,0,0,.55),0 40px 60px rgba(0,0,0,.55)}
+.ob-em{background:radial-gradient(circle at 30% 24%,#9cc8ab 0%,#3d7656 28%,#1b4029 62%,#08150d 100%);box-shadow:inset -18px -24px 50px rgba(0,0,0,.5),0 40px 60px rgba(0,0,0,.5)}
+.ob-gold{background:repeating-linear-gradient(-20deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.05) 1px 3px),radial-gradient(circle at 30% 24%,#f4e2b6 0%,#b8924c 28%,#6e5021 62%,#231705 100%);box-shadow:inset -14px -18px 40px rgba(0,0,0,.5),0 30px 50px rgba(0,0,0,.5)}
+.prism{border-radius:0;clip-path:polygon(46% 0,100% 78%,8% 100%);background:linear-gradient(140deg,#5a5a5a 0%,#262626 35%,#0b0b0b 70%);filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.035) 55%,rgba(255,255,255,.07) 100%);-webkit-backdrop-filter:blur(22px) saturate(115%);backdrop-filter:blur(22px) saturate(115%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.4);border-radius:28px}
+.glass::before,.gold-edge::before{padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.1) 35%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.28) 100%)}
+.card,.proj .card:first-child{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12)}
+.proj .card:first-child{background:rgba(255,255,255,.075)}
+.proj .card:first-child .feat{color:var(--mute)}
+h1 b{background:none;color:#fff}
+h1 em{color:var(--mint);font-weight:300}
+.stat b,.stat:nth-child(even) b{color:#fff}
+.mq{color:rgba(255,255,255,.45)}.mq span::after{background:rgba(255,255,255,.3);width:6px;height:6px}
+.job::before{border-color:rgba(255,255,255,.6);background:#151716}.job:first-child::before{background:#fff;box-shadow:none}
+.tl::before{background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.06))}
+.plan::before{-webkit-text-stroke:1px rgba(255,255,255,.5)}.plan:first-child{border-color:rgba(255,255,255,.12)}
+.cta b{color:#fff}
+.langs button[aria-pressed=true]{background:#fff;color:#0b0c0c}
+.badge::before{background:var(--mint)}
+.skills .chip:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+nav a::after{background:#fff}
+@media(max-width:600px){.obj{transform:scale(.6)}}
+html{overflow-x:clip}
+
+/* v7: rounder, glass icons */
+.glass{border-radius:clamp(28px,4vw,44px)}
+.card{border-radius:28px}.contact a{border-radius:24px}.photo{border-radius:32px}
+.hrow{display:flex;align-items:center;gap:18px;margin-bottom:clamp(20px,3vw,32px)}
+.hrow h2,.hrow+.cta{margin-bottom:0}.hrow:has(+.cta){margin-bottom:18px}
+.gi{flex:none;display:inline-grid;place-items:center;width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 60%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 16px rgba(0,0,0,.18),0 12px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gi svg,.gtile svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gi.sm{width:40px;height:40px;border-radius:13px;margin-bottom:12px}
+.gtile{border-radius:30%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.06) 55%,rgba(255,255,255,.14) 100%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -14px 28px rgba(0,0,0,.22),0 30px 50px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%)}
+.gtile.round{border-radius:50%}
+.gtile svg{stroke:rgba(255,255,255,.9);filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+/* v6: photo, shapes */
+.hero-card{padding-bottom:clamp(28px,4vw,56px);min-height:0;justify-content:flex-start;gap:clamp(36px,6vw,72px)}
+.photo{position:relative;z-index:1;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.badge{z-index:2}
+.ob-dark,.ob-em,.ob-gold{box-shadow:0 50px 70px -10px rgba(0,0,0,.65)}
+.ob-dark{background:radial-gradient(circle at 31% 24%,rgba(255,255,255,.42),rgba(255,255,255,0) 20%),radial-gradient(circle at 72% 86%,rgba(255,255,255,.10),rgba(255,255,255,0) 32%),repeating-radial-gradient(circle at 34% 28%,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.05) 1px 3px),radial-gradient(circle at 34% 28%,#7d7670 0%,#4a4541 28%,#24211f 62%,#0a0908 100%)}
+.ob-em{background:radial-gradient(circle at 31% 24%,rgba(255,255,255,.35),rgba(255,255,255,0) 20%),radial-gradient(circle at 72% 86%,rgba(170,230,195,.12),rgba(255,255,255,0) 32%),repeating-radial-gradient(circle at 34% 28%,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.04) 1px 3px),radial-gradient(circle at 34% 28%,#6fa384 0%,#356b4c 30%,#173a26 64%,#06120b 100%)}
+.ob-gold{background:radial-gradient(circle at 31% 24%,rgba(255,250,230,.6),rgba(255,255,255,0) 20%),radial-gradient(circle at 72% 86%,rgba(255,220,150,.14),rgba(255,255,255,0) 32%),repeating-radial-gradient(circle at 34% 28%,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.06) 1px 3px),radial-gradient(circle at 34% 28%,#d9bd85 0%,#a4803f 30%,#5e431a 64%,#1d1304 100%)}
+.prism{border-radius:0;clip-path:none;background:none;filter:drop-shadow(0 36px 28px rgba(0,0,0,.6))}
+.prism::before,.prism::after,.prism b{content:"";position:absolute;inset:0}
+.prism::before{clip-path:polygon(44% 0,0 82%,56% 100%);background:linear-gradient(150deg,#6a6a6a 0%,#2e2e2e 45%,#121212 100%)}
+.prism::after{clip-path:polygon(44% 0,56% 100%,100% 70%);background:linear-gradient(200deg,#2a2a2a 0%,#0d0d0d 60%,#050505 100%)}
+.prism b{clip-path:polygon(43.6% 0,44.6% 0,56.4% 100%,55.4% 100%);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.08))}
+
+h1{font-size:clamp(40px,6vw,84px)}
+
+
+/* v9: premium glass — vivid things behind, light simple glass, less of it */
+.glass{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%);border:1px solid rgba(255,255,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.glass::before,.glass::after{display:none}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:none}
+.proj .card:first-child{background:rgba(255,255,255,.1)}
+.plain{padding:clamp(8px,2vw,20px) clamp(4px,1vw,8px)}
+h1 b,h2 b,.cta b{font-weight:800}
+h2{letter-spacing:-.04em}
+.hero2{position:relative;display:flex;flex-direction:column;gap:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:8px 10px 8px 26px!important;border-radius:999px!important;position:relative;z-index:3}
+.hstage{position:relative;min-height:min(78svh,720px)}
+.hphoto{position:absolute;right:0;top:0;bottom:0;width:62%;border-radius:44px;overflow:hidden;z-index:1;border:1px solid rgba(255,255,255,.18)}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.hphoto .badge{left:auto;right:22px;top:22px;bottom:auto}
+.hcard{position:absolute;left:0;bottom:7%;width:min(600px,60%);z-index:2;padding:clamp(28px,4vw,52px)!important}
+.hcard h1{font-size:clamp(44px,6.2vw,88px)}
+.stat{border-top:1px solid rgba(255,255,255,.28);padding:18px 4px 0}
+.stat b{font-weight:800!important;font-size:clamp(40px,4.6vw,60px)}
+@media(max-width:820px){.hstage{min-height:0;display:flex;flex-direction:column}.hphoto{position:relative;width:100%;height:460px}.hcard{position:relative;left:auto;bottom:auto;width:auto;margin:-130px 12px 0}.topbar{justify-content:center;border-radius:28px!important;padding:12px!important}}
+@media(max-width:600px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about" data-i="skip">Skip to content</a>
+<div class="stage" aria-hidden="true"><div class="orb em s1" data-d="-0.12"></div><div class="orb mt s2" data-d="0.18"></div><div class="orb go s3" data-d="-0.28"></div><div class="orb em s4" data-d="0.35"></div><div class="orb go s5" data-d="-0.5"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4 2.5 4H5"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13.5a2.5 2.5 0 0 1 5 0V17"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></symbol></svg>
+<main>
+<header class="hero2" id="top">
+  <div class="topbar glass">
+    <a class="logo" href="#top" aria-label="Timur Fedorov, home">TF<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#about" data-i="nAbout">About</a>
+      <a href="#education" data-i="nEdu">Education</a>
+      <a href="#experience" data-i="nExp">Experience</a>
+      <a href="#projects" data-i="nProj">Projects</a>
+      <a href="#plans" data-i="nPlans">Plans</a>
+      <a href="#contact" data-i="nContact">Contact</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="kz" aria-pressed="false">KZ</button>
+      </div>
+    </nav>
+  </div>
+  <div class="hstage">
+    <i class="obj ob-gold" style="width:260px;left:-70px;top:4%" data-d=".5" aria-hidden="true"></i>
+    <i class="obj ob-dark" style="width:200px;left:46%;bottom:-60px" data-d="-.6" aria-hidden="true"></i>
+    <div class="hphoto"><img src="img/timur.webp" alt="Portrait of Timur Fedorov" data-ia="photoAlt" width="1122" height="1402"><span class="badge" data-i="open">Open to internships</span></div>
+    <div class="hcard glass">
+      <p class="kicker" data-i="name">Timur Fedorov · Information Systems, KBTU</p>
+      <h1 data-ih="title">Aspiring<br><b>Software</b><br><b>Engineer</b> <em>KBTU</em></h1>
+      <a class="tag" href="#projects" style="text-decoration:none"><svg width="36" height="14" viewBox="0 0 36 14" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M0 7h34M28 1l6 6-6 6"/></svg><span data-ih="tag">Python, bots<br>and data</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="bento" id="stats"></div>
+
+<div class="scene"><i class="obj gtile round" style="width:120px;left:-70px;top:40px" data-d=".8" aria-hidden="true"><svg><use href="#i-user"/></svg></i><i class="obj ob-gold" style="width:192px;right:-40px;top:-50px" data-d="-.6" aria-hidden="true"></i>
+<div class="bento">
+  <section class="glass span3 reveal" id="about" aria-labelledby="h-about">
+    <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-user"/></svg></span><h2 id="h-about" data-ih="hAbout">About <b>me</b></h2></div>
+    <p class="lead" data-i="a1">I'm a third-year Information Systems student at Kazakh-British Technical University in Almaty.</p>
+    <p class="mute" data-i="a2"></p>
+  </section>
+  <aside class="glass reveal" aria-label="Facts">
+    <dl class="facts">
+      <div><dt data-i="fUni">Major</dt><dd data-i="fUniV">Information Systems, KBTU</dd></div>
+      <div><dt data-i="fCity">Based in</dt><dd data-i="fCityV">Almaty, Kazakhstan</dd></div>
+      <div><dt data-i="fLang">Languages</dt><dd data-i="fLangV">Russian (native), English B1, Kazakh B1</dd></div>
+    </dl>
+  </aside>
+</div>
+</div>
+
+<div class="scene">
+<section class="plain reveal" id="education" aria-labelledby="h-edu">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-cap"/></svg></span><h2 id="h-edu" data-ih="hEdu">My <b>education</b></h2></div>
+  <div class="uni"><span class="mini em" aria-hidden="true"></span><div>
+    <h3 data-i="uni">Kazakh-British Technical University (KBTU)</h3>
+    <p class="org" data-i="uniF">School of Information Technology and Engineering (SITE)</p>
+    <p class="mute" data-i="uniM">Bachelor's in Information Systems · 3rd year · graduating in 2028</p>
+  </div></div>
+  <div class="uni" style="margin-top:22px"><span class="mini ob-dark" aria-hidden="true"></span><div>
+    <h3 data-i="sch">School No. 142</h3>
+    <p class="mute" data-i="schM">State secondary school (KGU) · grades 1–11 · graduated in 2024</p>
+  </div></div>
+  <p class="sub" data-i="hCourses">Learning portfolio</p>
+  <div class="cards" id="courses"></div>
+</section>
+</div>
+
+<section class="plain reveal" id="experience" aria-labelledby="h-exp">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-case"/></svg></span><h2 id="h-exp" data-ih="hExp">Work <b>experience</b></h2></div>
+  <div class="tl" id="jobs"></div>
+</section>
+
+<div class="scene"><i class="obj gtile" style="width:120px;left:-62px;top:12%" data-d=".7" aria-hidden="true"><svg><use href="#i-code"/></svg></i><i class="obj ob-dark" style="width:384px;right:-90px;top:28%" data-d="-.5" aria-hidden="true"></i><i class="obj ob-em" style="width:176px;left:-40px;bottom:-30px" data-d=".7" aria-hidden="true"></i>
+<section class="glass reveal gold-edge" id="projects" aria-labelledby="h-proj">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-code"/></svg></span><h2 id="h-proj" data-ih="hProj">Selected <b>projects</b></h2></div>
+  <div class="proj" id="cards"></div>
+</section>
+</div>
+
+<div class="scene"><i class="obj ob-gold" style="width:240px;left:-55px;top:-40px" data-d=".6" aria-hidden="true"></i>
+<div class="bento">
+  <section class="glass span2 reveal" id="life" aria-labelledby="h-life">
+    <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-star"/></svg></span><h2 id="h-life" data-ih="hLife">Beyond <b>code</b></h2></div>
+    <p class="sub" data-i="hAch" style="margin-top:0">Achievements</p>
+    <ul class="list" id="ach"></ul>
+  </section>
+  <section class="glass span2 reveal" aria-labelledby="h-hob">
+    <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><h2 id="h-hob" data-i="hHob">Hobbies</h2></div>
+    <div class="hobs" id="hob"></div>
+  </section>
+</div>
+</div>
+
+<div class="scene">
+<section class="plain reveal" id="plans" aria-labelledby="h-plans">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-flag"/></svg></span><h2 id="h-plans" data-ih="hPlans">Future <b>plans</b></h2></div>
+  <div class="plans" id="plist"></div>
+</section>
+</div>
+
+<section class="plain reveal" aria-labelledby="h-skills">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-tool"/></svg></span><h2 id="h-skills" data-ih="hSkills">Tools I <b>use</b></h2></div>
+  <div class="skills" id="skills"></div>
+</section>
+
+<div class="scene"><i class="obj ob-em" style="width:352px;left:-80px;bottom:-60px" data-d=".5" aria-hidden="true"></i><i class="obj ob-dark" style="width:176px;right:-30px;top:-40px" data-d="-.7" aria-hidden="true"></i>
+<section class="glass reveal gold-edge" id="contact" aria-labelledby="h-contact">
+  <div class="hrow"><span class="gi" aria-hidden="true"><svg><use href="#i-chat"/></svg></span></div>
+  <p class="cta" id="h-contact" data-ih="cta">Let's <b>talk</b></p>
+  <div class="contact">
+    <a href="mailto:federror.tim@gmail.com"><span class="gi sm" aria-hidden="true"><svg><use href="#i-mail"/></svg></span><small>Email</small><span>federror.tim@gmail.com</span></a>
+    <a href="https://github.com/Timurkafed" target="_blank" rel="noopener"><span class="gi sm" aria-hidden="true"><svg><use href="#i-gh"/></svg></span><small>GitHub</small><span>github.com/Timurkafed</span></a>
+    <a href="https://linkedin.com/in/Timkafed" target="_blank" rel="noopener"><span class="gi sm" aria-hidden="true"><svg><use href="#i-in"/></svg></span><small>LinkedIn</small><span>linkedin.com/in/Timkafed</span></a>
+    <a href="https://t.me/Timkafed" target="_blank" rel="noopener"><span class="gi sm" aria-hidden="true"><svg><use href="#i-tg"/></svg></span><small>Telegram</small><span>@Timkafed</span></a>
+  </div>
+  <p class="privacy" data-i="privacy"></p>
+</section>
+</div>
+</main>
+<footer><span data-i="foot">© 2026 Timur Fedorov · TSIS #01, KBTU</span></footer>
+
+<script>
+{
+const T={
+en:{sch:"School No. 142",schM:"State secondary school (KGU) · grades 1–11 · graduated in 2024",stats:[["~40","sources my Opportunity Agent reads twice a day"],["3rd","year at KBTU, Information Systems"],["1+","year in AIESEC — now Team Leader"],["2","competitions: IT Fest 2025 and Mastercard Data Quest 2026"]],feat:"Featured project",cta:"Let's <b>talk</b>",skip:"Skip to content",nEdu:"Education",nPlans:"Plans",docT:"Timur Fedorov — Information Systems student, KBTU",docD:"Personal website of Timur Fedorov, Information Systems student at KBTU (Almaty): projects, experience, education and plans.",
+hEdu:"My <b>education</b>",uni:"Kazakh-British Technical University (KBTU)",uniF:"School of Information Technology and Engineering (SITE)",uniM:"Bachelor's in Information Systems · 3rd year · graduating in 2028",hCourses:"Learning portfolio",
+hLife:"Beyond <b>code</b>",hAch:"Achievements",hHob:"Hobbies",hPlans:"Future <b>plans</b>",
+privacy:"Privacy: this site shows only what I chose to make public — no phone number, home address, grades or documents. There are no cookies, forms or trackers; your language choice is stored only in your own browser.",
+courses:[["Software Engineering","Requirements, user stories, UML, Agile planning and testing. This website is my TSIS #01 project for the course.",["Requirements","UML","Agile","Testing"],""],
+["Introduction to Machine Learning","The basics of machine learning: regression and classification models, training and evaluating them.",["Python","ML"],""],
+["Data Mining","Finding patterns in data: preparing datasets, classification and clustering.",["Python","Data analysis"],""]],
+ach:[["IT Fest 2025 — Kazakhtelecom case","Built KomekLine, a prototype AI helpdesk for first-line support: a FastAPI backend sorts requests by department and priority and answers common questions in Russian and Kazakh."],
+["Mastercard Data Quest 2026","Team ML project to find signs of small and medium businesses among cardholders: features from transactions, several models, and a Telegram bot for leads and dashboards."],
+["AIESEC","Went from member to Team Leader in about a year: talent management, then event partnerships, now leading the outgoing exchanges team."]],
+hob:[["Volleyball","My favourite team sport."],["Billiards","A recent passion that quickly became a serious one: it takes focus, patience and precise calculation."],["Solo walks","Sometimes I walk around Almaty alone — it's how I rest and sort out my thoughts."]],
+plans:[["Find my direction in IT","I haven't picked one field yet, so I'm trying AI agents, backend and data in real projects."],["Grow in AI agents","Build more useful agents like Opportunity Agent and learn how to make them reliable."],["Internship at a large company","Get an internship or a junior role at a big tech company and see how real products are built."],["First startup","Launch my own startup — even a small one."],["Stay strong","Keep training at the gym: get lean and add 5 kg of muscle."]],
+badge:"Portfolio 2026",nAbout:"About",nExp:"Experience",nProj:"Projects",nContact:"Contact",name:"Timur Fedorov · Information Systems, KBTU",
+title:"Aspiring<br><b>Software</b><br><b>Engineer</b> <em>KBTU</em>",tag:"Python, bots<br>and data",photoAlt:"Portrait of Timur Fedorov",
+city:"Almaty, Kazakhstan",seeProj:"See projects",open:"Open to internships",hAbout:"About <b>me</b>",
+a1:"I'm a third-year Information Systems student at Kazakh-British Technical University in Almaty. I'm interested in AI agents, backend development and working with data.",
+a2:"I like building small tools that solve real problems: a Telegram agent that finds opportunities for me, a grade calculator for KBTU students, a room checker for campus. Outside code I lead a team at AIESEC.",
+fUni:"Major",fUniV:"Information Systems, KBTU",fCity:"Based in",fCityV:"Almaty, Kazakhstan",fLang:"Languages",fLangV:"Russian (native), English B1, Kazakh B1",
+hExp:"Work <b>experience</b>",hProj:"Selected <b>projects</b>",hSkills:"Tools I <b>use</b>",hContact:"Get in <b>touch</b>",code:"View code",
+foot:"© 2026 Timur Fedorov · TSIS #01, KBTU",now:"now",
+jobs:[
+["Sep 2026 — now","AIESEC","Team Leader, Outgoing Exchanges","Lead a team, set tasks and track team KPIs; advise candidates on international internships and coordinate with partners abroad."],
+["Jul — Oct 2026","AIESEC","Organizing Committee VP (Administration)","Found sponsors and partners for events: cold calls, business emails and negotiations up to an agreement."],
+["Sep 2025 — Aug 2026","AIESEC","Talent Management (Learning & Development)","Took part in recruiting and onboarding new members, analysed recruitment results and kept member databases up to date."],
+["Nov — Dec 2025","Kazakhtelecom","Data Mining Intern","Extracted, filtered and checked data from relational databases with SQL in DBeaver; helped validate structured datasets."],
+["Nov — Dec 2025","Kassa24","System Administrator Intern","Diagnosed hardware and software issues, installed operating systems and set up workstations on Windows and Linux."]],
+proj:[
+["Opportunity Agent","An LLM agent in Telegram. Twice a day it collects posts from about 40 sources, uses the Gemini API to extract and rank events by my criteria, and sends a personal digest. Fallback models, API limit tracking, runs on a schedule in the cloud.",["Python","Telegram Bot API","Gemini API"],"opportunity-agent"],
+["KBTU Grade Calculator","A grade calculator for KBTU students, built with JavaScript and an Appsmith interface.",["JavaScript","Appsmith"],"kbtu-grade-calculator"],
+["Smart Campus Room Checker","A small web tool to check which campus rooms are free.",["JavaScript"],"smart-campus-room-checker"]]},
+ru:{sch:"КГУ «Общеобразовательная школа №142»",schM:"1–11 классы · выпуск 2024",stats:[["~40","источников читает мой Opportunity Agent дважды в день"],["3","курс КБТУ, «Информационные системы»"],["1+","год в AIESEC — сейчас тимлид"],["2","соревнования: IT Fest 2025 и Mastercard Data Quest 2026"]],feat:"Главный проект",cta:"Будем <b>на связи</b>",skip:"К содержимому",nEdu:"Образование",nPlans:"Планы",docT:"Тимур Федоров — студент КБТУ, «Информационные системы»",docD:"Личный сайт Тимура Федорова, студента КБТУ по специальности «Информационные системы»: проекты, опыт, образование и планы.",
+hEdu:"Моё <b>образование</b>",uni:"Казахстанско-Британский технический университет (КБТУ)",uniF:"Школа информационных технологий и инженерии (SITE)",uniM:"Бакалавриат «Информационные системы» · 3 курс · выпуск в 2028",hCourses:"Учебное портфолио",
+hLife:"Вне <b>кода</b>",hAch:"Достижения",hHob:"Хобби",hPlans:"Планы на <b>будущее</b>",
+privacy:"Приватность: на сайте только то, что я сам решил сделать публичным, — без телефона, домашнего адреса, оценок и документов. Здесь нет cookies, форм и трекеров; выбранный язык сохраняется только в вашем браузере.",
+courses:[["Software Engineering","Требования, user stories, UML, Agile-планирование и тестирование. Этот сайт — мой проект TSIS #01 по курсу.",["Требования","UML","Agile","Тестирование"],""],
+["Introduction to Machine Learning","Основы машинного обучения: модели регрессии и классификации, их обучение и оценка.",["Python","ML"],""],
+["Data Mining","Поиск закономерностей в данных: подготовка датасетов, классификация и кластеризация.",["Python","Анализ данных"],""]],
+ach:[["IT Fest 2025 — кейс Казахтелекома","Сделал KomekLine — прототип AI-хелпдеска первой линии: FastAPI-бэкенд распределяет обращения по отделам и приоритетам и отвечает на типовые вопросы на русском и казахском."],
+["Mastercard Data Quest 2026","Командный ML-проект по выявлению признаков МСБ среди держателей карт: признаки из транзакций, несколько моделей и Telegram-бот для лидов и дашбордов."],
+["AIESEC","Примерно за год прошёл путь от участника до тимлида: Talent Management, партнёрства для мероприятий, теперь руковожу командой outgoing exchanges."]],
+hob:[["Волейбол","Мой любимый командный вид спорта."],["Бильярд","Недавнее увлечение, которое быстро стало серьёзным: здесь нужны концентрация, терпение и точный расчёт."],["Прогулки в одиночку","Иногда гуляю по Алматы один — так я отдыхаю и привожу мысли в порядок."]],
+plans:[["Найти своё направление в IT","Пока не выбрал одну сферу, поэтому пробую AI-агентов, бэкенд и данные на реальных проектах."],["Развиваться в AI-агентах","Делать больше полезных агентов вроде Opportunity Agent и научиться делать их надёжными."],["Стажировка в большой компании","Попасть на стажировку или junior-позицию в крупную IT-компанию и увидеть, как делаются настоящие продукты."],["Первый стартап","Запустить свой стартап — пусть даже небольшой."],["Форма","Регулярно тренироваться: подсушиться и набрать 5 кг мышечной массы."]],
+badge:"Портфолио 2026",nAbout:"Обо мне",nExp:"Опыт",nProj:"Проекты",nContact:"Контакты",name:"Тимур Федоров · Информационные системы, КБТУ",title:"Будущий<br><b>Software</b><br><b>Engineer</b> <em>КБТУ</em>",tag:"Python, боты<br>и данные",photoAlt:"Портрет Тимура Федорова",
+city:"Алматы, Казахстан",seeProj:"К проектам",open:"Открыт к стажировкам",hAbout:"Обо <b>мне</b>",
+a1:"Я студент 3 курса Казахстанско-Британского технического университета в Алматы, специальность «Информационные системы». Интересуюсь AI-агентами, бэкендом и работой с данными.",
+a2:"Люблю делать небольшие инструменты под реальные задачи: Telegram-агента, который ищет для меня возможности, калькулятор оценок для студентов КБТУ, проверку свободных аудиторий. Вне кода руковожу командой в AIESEC.",
+fUni:"Специальность",fUniV:"Информационные системы, КБТУ",fCity:"Город",fCityV:"Алматы, Казахстан",fLang:"Языки",fLangV:"Русский (родной), английский B1, казахский B1",
+hExp:"Опыт <b>работы</b>",hProj:"Мои <b>проекты</b>",hSkills:"Мои <b>инструменты</b>",hContact:"Связаться <b>со мной</b>",code:"Код на GitHub",
+foot:"© 2026 Тимур Федоров · TSIS #01, КБТУ",
+jobs:[
+["Сен 2026 — сейчас","AIESEC","Team Leader, Outgoing Exchanges","Руковожу командой, распределяю задачи и слежу за KPI; консультирую кандидатов по зарубежным стажировкам и координирую работу с партнёрами."],
+["Июл — Окт 2026","AIESEC","Вице-президент оргкомитета (администрирование)","Искал спонсоров и партнёров для мероприятий: холодные звонки, деловая переписка и переговоры до договорённости."],
+["Сен 2025 — Авг 2026","AIESEC","Talent Management (Learning & Development)","Участвовал в подборе и адаптации новых участников, анализировал результаты рекрутинга, вёл базы данных участников."],
+["Ноя — Дек 2025","Казахтелеком","Стажёр (Data Mining)","Извлекал, фильтровал и проверял данные из реляционных БД с помощью SQL в DBeaver; участвовал в валидации датасетов."],
+["Ноя — Дек 2025","Kassa24","Стажёр системного администратора","Диагностировал проблемы с железом и ПО, устанавливал ОС, настраивал рабочие места на Windows и Linux."]],
+proj:[
+["Opportunity Agent","LLM-агент в Telegram. Дважды в день собирает посты примерно из 40 источников, через Gemini API извлекает и ранжирует события по моим критериям и присылает персональный дайджест. Резервные модели, учёт лимитов API, запуск по расписанию в облаке.",["Python","Telegram Bot API","Gemini API"],"opportunity-agent"],
+["KBTU Grade Calculator","Калькулятор оценок для студентов КБТУ на JavaScript с интерфейсом в Appsmith.",["JavaScript","Appsmith"],"kbtu-grade-calculator"],
+["Smart Campus Room Checker","Небольшой веб-инструмент, чтобы проверить, какие аудитории на кампусе свободны.",["JavaScript"],"smart-campus-room-checker"]]},
+kz:{sch:"№142 жалпы білім беретін мектеп (КММ)",schM:"1–11 сыныптар · 2024 жылы бітірдім",stats:[["~40","дереккөзді Opportunity Agent күніне екі рет оқиды"],["3","курс, ҚБТУ «Ақпараттық жүйелер»"],["1+","жыл AIESEC-те — қазір тимлид"],["2","жарыс: IT Fest 2025 және Mastercard Data Quest 2026"]],feat:"Басты жоба",cta:"Байланыста <b>болайық</b>",skip:"Мазмұнға өту",nEdu:"Білім",nPlans:"Жоспарлар",docT:"Тимур Федоров — ҚБТУ «Ақпараттық жүйелер» студенті",docD:"Тимур Федоровтың жеке сайты: ҚБТУ «Ақпараттық жүйелер» студенті. Жобалар, тәжірибе, білім және жоспарлар.",
+hEdu:"Менің <b>білімім</b>",uni:"Қазақстан-Британ техникалық университеті (ҚБТУ)",uniF:"Ақпараттық технологиялар және инженерия мектебі (SITE)",uniM:"«Ақпараттық жүйелер» бакалавриаты · 3-курс · 2028 жылы бітіремін",hCourses:"Оқу портфолиосы",
+hLife:"Кодтан <b>тыс</b>",hAch:"Жетістіктер",hHob:"Хоббилер",hPlans:"Болашақ <b>жоспарлар</b>",
+privacy:"Құпиялылық: сайтта тек өзім жария етуді шешкен ақпарат бар — телефон нөмірі, үй мекенжайы, бағалар мен құжаттар жоқ. Мұнда cookies, формалар мен трекерлер жоқ; таңдалған тіл тек сіздің браузеріңізде сақталады.",
+courses:[["Software Engineering","Талаптар, user stories, UML, Agile жоспарлау және тестілеу. Бұл сайт — курс бойынша менің TSIS #01 жобам.",["Талаптар","UML","Agile","Тестілеу"],""],
+["Introduction to Machine Learning","Машиналық оқытудың негіздері: регрессия және классификация модельдері, оларды оқыту және бағалау.",["Python","ML"],""],
+["Data Mining","Деректерден заңдылықтар табу: датасеттерді дайындау, классификация және кластерлеу.",["Python","Деректерді талдау"],""]],
+ach:[["IT Fest 2025 — Қазақтелеком кейсі","KomekLine жасадым — бірінші желідегі қолдауға арналған AI-хелпдеск прототипі: FastAPI-бэкенд өтініштерді бөлім мен басымдық бойынша бөліп, типтік сұрақтарға орыс және қазақ тілдерінде жауап береді."],
+["Mastercard Data Quest 2026","Карта ұстаушылар арасынан ШОБ белгілерін анықтауға арналған командалық ML-жоба: транзакциялардан белгілер, бірнеше модель және лидтер мен дашбордтарға арналған Telegram-бот."],
+["AIESEC","Шамамен бір жылда қатысушыдан тимлидке дейін өстім: Talent Management, іс-шараларға серіктестік, қазір outgoing exchanges командасын басқарамын."]],
+hob:[["Волейбол","Менің сүйікті командалық спорт түрім."],["Бильярд","Жақында басталған, бірақ тез маңызды болған қызығушылық: мұнда зейін, шыдамдылық және нақты есеп керек."],["Жалғыз серуендеу","Кейде Алматыны жалғыз аралаймын — осылай демалып, ойымды ретке келтіремін."]],
+plans:[["IT-да өз бағытымды табу","Әзірге бір саланы таңдаған жоқпын, сондықтан AI-агенттерді, бэкенд пен деректерді нақты жобаларда сынап көріп жүрмін."],["AI-агенттер саласында даму","Opportunity Agent сияқты пайдалы агенттерді көбірек жасау және оларды сенімді етуді үйрену."],["Ірі компаниядағы тағылымдама","Ірі IT-компанияда тағылымдамадан өту немесе junior қызметке тұру және нағыз өнімдердің қалай жасалатынын көру."],["Алғашқы стартап","Өз стартапымды іске қосу — шағын болса да."],["Дене шынықтыру","Тұрақты жаттығу: артық майды кетіріп, 5 кг бұлшықет массасын қосу."]],
+badge:"Портфолио 2026",nAbout:"Мен туралы",nExp:"Тәжірибе",nProj:"Жобалар",nContact:"Байланыс",name:"Тимур Федоров · Ақпараттық жүйелер, ҚБТУ",title:"Болашақ<br><b>Software</b><br><b>Engineer</b> <em>ҚБТУ</em>",tag:"Python, боттар<br>және деректер",photoAlt:"Тимур Федоровтың портреті",
+city:"Алматы, Қазақстан",seeProj:"Жобаларға өту",open:"Тағылымдамаға ашықпын",hAbout:"Мен <b>туралы</b>",
+a1:"Мен Алматыдағы Қазақстан-Британ техникалық университетінің «Ақпараттық жүйелер» мамандығы бойынша 3-курс студентімін. AI-агенттерге, бэкендке және деректермен жұмысқа қызығамын.",
+a2:"Нақты мәселелерді шешетін шағын құралдар жасағанды ұнатамын: мен үшін мүмкіндіктер іздейтін Telegram-агент, ҚБТУ студенттеріне арналған баға калькуляторы, кампустағы бос аудиторияларды тексеру. Кодтан тыс AIESEC-те команда басқарамын.",
+fUni:"Мамандық",fUniV:"Ақпараттық жүйелер, ҚБТУ",fCity:"Қала",fCityV:"Алматы, Қазақстан",fLang:"Тілдер",fLangV:"Орыс (ана тілі), ағылшын B1, қазақ B1",
+hExp:"Жұмыс <b>тәжірибесі</b>",hProj:"Таңдаулы <b>жобалар</b>",hSkills:"Менің <b>құралдарым</b>",hContact:"Хабарласу",code:"GitHub-тағы код",
+foot:"© 2026 Тимур Федоров · TSIS #01, ҚБТУ",
+jobs:[
+["Қыр 2026 — қазір","AIESEC","Team Leader, Outgoing Exchanges","Команданы басқарамын, тапсырмаларды бөліп, KPI-ды бақылаймын; үміткерлерге шетелдік тағылымдамалар бойынша кеңес беремін, серіктестермен жұмысты үйлестіремін."],
+["Шіл — Қаз 2026","AIESEC","Ұйымдастыру комитетінің вице-президенті (әкімшілік)","Іс-шараларға демеушілер мен серіктестер іздедім: суық қоңыраулар, іскерлік хат алмасу және келісімге дейін келіссөздер."],
+["Қыр 2025 — Там 2026","AIESEC","Talent Management (Learning & Development)","Жаңа мүшелерді іріктеуге және бейімдеуге қатыстым, рекрутинг нәтижелерін талдадым, мүшелер базасын жүргіздім."],
+["Қар — Жел 2025","Қазақтелеком","Тағылымдамашы (Data Mining)","DBeaver-де SQL арқылы реляциялық деректер қорынан деректерді алып, сүзіп, тексердім; датасеттерді валидациялауға қатыстым."],
+["Қар — Жел 2025","Kassa24","Жүйелік әкімші тағылымдамашысы","Жабдық пен бағдарлама ақауларын анықтадым, ОЖ орнаттым, Windows және Linux-те жұмыс орындарын баптадым."]],
+proj:[
+["Opportunity Agent","Telegram-дағы LLM-агент. Күніне екі рет 40-қа жуық дереккөзден посттар жинап, Gemini API арқылы оқиғаларды менің критерийлерім бойынша бөліп, рейтинг жасайды және жеке дайджест жібереді. Резервтік модельдер, API лимиттерін есепке алу, бұлтта кесте бойынша іске қосылады.",["Python","Telegram Bot API","Gemini API"],"opportunity-agent"],
+["KBTU Grade Calculator","ҚБТУ студенттеріне арналған баға калькуляторы: JavaScript, интерфейсі Appsmith-те.",["JavaScript","Appsmith"],"kbtu-grade-calculator"],
+["Smart Campus Room Checker","Кампустағы қай аудиториялар бос екенін тексеруге арналған шағын веб-құрал.",["JavaScript"],"smart-campus-room-checker"]]}
+};
+const SK=["Python","SQL","PostgreSQL","FastAPI","REST API","Telegram Bot API","LLM / Gemini API","JavaScript","HTML","C++","Java","Git / GitHub","Linux","Postman","DBeaver"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arrow='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+document.getElementById("skills").innerHTML=SK.map(s=>`<span class="chip">${esc(s)}</span>`).join("");
+const mqRow=SK.map(s=>`<span>${esc(s)}</span>`).join("");
+
+const card=(p,i)=>`<article class="card">${i===0?`<div class="feat">${esc(T.cur.feat)}</div>`:""}<h3>${esc(p[0])}</h3><div class="stack">${p[2].map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div><p class="mute">${esc(p[1])}</p>${p[3]?`<a class="more" href="https://github.com/Timurkafed/${esc(p[3])}" target="_blank" rel="noopener">${esc(T.cur.code)} ${arrow}</a>`:""}</article>`;
+function setLang(l){
+  const d=T[l]||T.en;T.cur=d;
+  document.documentElement.lang=l==="kz"?"kk":l;
+  document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=d[e.dataset.i]});
+  document.querySelectorAll("[data-ih]").forEach(e=>{e.innerHTML=d[e.dataset.ih]});
+  document.querySelectorAll("[data-ia]").forEach(e=>{e.alt=d[e.dataset.ia]});
+  document.title=d.docT;document.querySelector('meta[name=description]').content=d.docD;
+  document.getElementById("stats").innerHTML=d.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+  document.getElementById("jobs").innerHTML=d.jobs.map(j=>`<div class="job"><div class="when">${esc(j[0])}</div><div><h3>${esc(j[2])}</h3><p class="org">${esc(j[1])}</p><p class="mute">${esc(j[3])}</p></div></div>`).join("");
+  document.getElementById("cards").innerHTML=d.proj.map((p,i)=>card(p,i)).join("");
+  document.getElementById("courses").innerHTML=d.courses.map(p=>card(p,1)).join("");
+  document.getElementById("ach").innerHTML=d.ach.map(x=>`<li><b>${esc(x[0])}</b><span class="mute">${esc(x[1])}</span></li>`).join("");
+  document.getElementById("hob").innerHTML=d.hob.map((x,i)=>`<div class="card hob"><span class="ball b${i}" aria-hidden="true"></span><h3>${esc(x[0])}</h3><p class="mute">${esc(x[1])}</p></div>`).join("");
+  document.getElementById("plist").innerHTML=d.plans.map(x=>`<div class="card plan"><h3>${esc(x[0])}</h3><p class="mute">${esc(x[1])}</p></div>`).join("");
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+  try{localStorage.setItem("tf-lang",l)}catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+let start="en";try{start=localStorage.getItem("tf-lang")||"en"}catch(e){}
+setLang(T[start]?start:"en");
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll(".reveal").forEach(e=>io?io.observe(e):e.classList.add("in"));
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const orbs=[...document.querySelectorAll(".obj")];let mx=0,my=0,tick=false;
+const move=()=>{tick=false;const y=scrollY;orbs.forEach(o=>{const d=+o.dataset.d;o.style.transform=`translate(${mx*d*-30}px,${my*d*-30}px)`})};
+if(!calm){addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(move)}},{passive:true});
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!tick){tick=true;requestAnimationFrame(move)}
+const g=e.target.closest&&e.target.closest(".card,.glass");if(g){const r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true})}
+}
+</script>
+</body>
+</html>
